@@ -29,20 +29,43 @@ namespace HyperTizen
         }
 
         private static CapturePoint[] _capturedPoints = new CapturePoint[] {
-            new CapturePoint(0.21, 0.15),
+            
+            new CapturePoint(0.08, 0.15),
+            new CapturePoint(0.17, 0.15),
+            new CapturePoint(0.26, 0.15),
+            new CapturePoint(0.36, 0.15),
             new CapturePoint(0.45, 0.15),
-            new CapturePoint(0.7, 0.15),
-            new CapturePoint(0.93, 0.15),
-            new CapturePoint(0.95, 0.275),
-            new CapturePoint(0.95, 0.5),
-            new CapturePoint(0.95, 0.8),
-            new CapturePoint(0.79, 0.85),
-            new CapturePoint(0.65, 0.85),
-            new CapturePoint(0.35, 0.85),
-            new CapturePoint(0.15, 0.85),
-            new CapturePoint(0.05, 0.725),
-            new CapturePoint(0.05, 0.4),
-            new CapturePoint(0.05, 0.2),
+            new CapturePoint(0.55, 0.15),
+            new CapturePoint(0.64, 0.15),
+            new CapturePoint(0.74, 0.15),
+            new CapturePoint(0.83, 0.15),
+            new CapturePoint(0.92, 0.15),
+            
+            new CapturePoint(0.95, 0.22),
+            new CapturePoint(0.95, 0.33),
+            new CapturePoint(0.95, 0.44),
+            new CapturePoint(0.95, 0.56),
+            new CapturePoint(0.95, 0.67),
+            new CapturePoint(0.95, 0.78),
+            
+            new CapturePoint(0.92, 0.85),
+            new CapturePoint(0.83, 0.85),
+            new CapturePoint(0.74, 0.85),
+            new CapturePoint(0.64, 0.85),
+            new CapturePoint(0.55, 0.85),
+            new CapturePoint(0.45, 0.85),
+            new CapturePoint(0.36, 0.85),
+            new CapturePoint(0.26, 0.85),
+            new CapturePoint(0.17, 0.85),
+            new CapturePoint(0.08, 0.85),
+            
+            new CapturePoint(0.05, 0.78),
+            new CapturePoint(0.05, 0.67),
+            new CapturePoint(0.05, 0.56),
+            new CapturePoint(0.05, 0.44),
+            new CapturePoint(0.05, 0.33),
+            new CapturePoint(0.05, 0.22),
+            
             new CapturePoint(0.35, 0.5),
             new CapturePoint(0.65, 0.5)
         };
@@ -176,31 +199,31 @@ namespace HyperTizen
 
         public static string ToImage(Color[] colors)
         {
-            using (var image = new SKBitmap(64, 48))
+            using (var image = new SKBitmap(30, 24))
             {
-                for (int x = 0; x < 64; x++)
+                for (int x = 0; x < 30; x++)
                 {
-                    Color color = colors[x / 16];
+                    Color color = colors[x / 3];
                     SKColor sKColor = ClampColor(color);
-                    for (int y = 0; y < 4; y++)
+                    for (int y = 0; y < 3; y++)
                     {
                         image.SetPixel(x, y, sKColor);
                     }
                 }
 
-                for (int x = 0; x < 64; x++)
+                for (int x = 0; x < 30; x++)
                 {
-                    Color color = colors[10 - x / 16 ];
+                    Color color = colors[25 - x / 3 ];
                     SKColor sKColor = ClampColor(color);
-                    for (int y = 44; y < 48; y++)
+                    for (int y = 21; y < 24; y++)
                     {
                         image.SetPixel(x, y, sKColor);
                     }
                 }
 
-                for (int y = 0; y < 48; y++)
+                for (int y = 0; y < 24; y++)
                 {
-                    Color color = colors[13 - y / 16];
+                    Color color = colors[31 - y / 4];
                     SKColor sKColor = ClampColor(color);
                     for (int x = 0; x < 3; x++)
                     {
@@ -208,11 +231,11 @@ namespace HyperTizen
                     }
                 }
 
-                for (int y = 0; y < 48; y++)
+                for (int y = 0; y < 24; y++)
                 {
-                    Color color = colors[4 + y / 16];
+                    Color color = colors[10 + y / 4];
                     SKColor sKColor = ClampColor(color);
-                    for (int x = 61; x < 64; x++)
+                    for (int x = 27; x < 30; x++)
                     {
                         image.SetPixel(x, y, sKColor);
                     }
