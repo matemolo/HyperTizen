@@ -190,7 +190,7 @@ namespace HyperTizen
 
                 for (int x = 0; x < 64; x++)
                 {
-                    Color color = colors[x / 16 + 7];
+                    Color color = colors[10 - x / 16 ];
                     SKColor sKColor = ClampColor(color);
                     for (int y = 44; y < 48; y++)
                     {
@@ -200,7 +200,7 @@ namespace HyperTizen
 
                 for (int y = 0; y < 48; y++)
                 {
-                    Color color = colors[11 + y / 16];
+                    Color color = colors[13 - y / 16];
                     SKColor sKColor = ClampColor(color);
                     for (int x = 0; x < 3; x++)
                     {
