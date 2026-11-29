@@ -146,7 +146,7 @@ namespace HyperTizen
 
                 if (_condition.SleepMS > 0)
                 {
-                    Thread.Sleep(_condition.SleepMS));
+                    Thread.Sleep(_condition.SleepMS);
                 }
                 int k = 0;
                 while (k < _condition.ScreenCapturePoints)
