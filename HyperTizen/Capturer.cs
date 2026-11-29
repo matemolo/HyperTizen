@@ -48,26 +48,13 @@ namespace HyperTizen
             new CapturePoint(0.95, 0.67),
             new CapturePoint(0.95, 0.78),
             
-            new CapturePoint(0.92, 0.85),
-            new CapturePoint(0.83, 0.85),
-            new CapturePoint(0.74, 0.85),
-            new CapturePoint(0.64, 0.85),
-            new CapturePoint(0.55, 0.85),
-            new CapturePoint(0.45, 0.85),
-            new CapturePoint(0.36, 0.85),
-            new CapturePoint(0.26, 0.85),
-            new CapturePoint(0.17, 0.85),
-            new CapturePoint(0.08, 0.85),
-            
             new CapturePoint(0.05, 0.78),
             new CapturePoint(0.05, 0.67),
             new CapturePoint(0.05, 0.56),
             new CapturePoint(0.05, 0.44),
             new CapturePoint(0.05, 0.33),
-            new CapturePoint(0.05, 0.22),
+            new CapturePoint(0.05, 0.22)
             
-            new CapturePoint(0.35, 0.5),
-            new CapturePoint(0.65, 0.5)
         };
         
         [DllImport("/usr/lib/libvideoenhance.so", CallingConvention = CallingConvention.Cdecl, EntryPoint = "cs_ve_get_rgb_measure_condition")]
@@ -211,19 +198,9 @@ namespace HyperTizen
                     }
                 }
 
-                for (int x = 0; x < 30; x++)
-                {
-                    Color color = colors[25 - x / 3 ];
-                    SKColor sKColor = ClampColor(color);
-                    for (int y = 21; y < 24; y++)
-                    {
-                        image.SetPixel(x, y, sKColor);
-                    }
-                }
-
                 for (int y = 0; y < 24; y++)
                 {
-                    Color color = colors[31 - y / 4];
+                    Color color = colors[21 - y / 4];
                     SKColor sKColor = ClampColor(color);
                     for (int x = 0; x < 3; x++)
                     {
@@ -256,6 +233,11 @@ namespace HyperTizen
 
         static SKColor ClampColor(Color color)
         {
+            if (color.R < 40 && color.G < 40 && color.B < 40)
+            {
+                return new SKColor(0,0,0);
+            }
+            
             byte r = (byte)Math.Min(color.R, 255);
             byte g = (byte)Math.Min(color.G, 255);
             byte b = (byte)Math.Min(color.B, 255);
