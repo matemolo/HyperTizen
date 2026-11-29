@@ -9,7 +9,7 @@
   "serviceFile": "js/service.js",
   "keys": [],
   "repository": {
-    "url": "https://github.com/matemolo/HyperTizen/releases/download/v1.0.1/io.gh.reisxd.HyperTizen-1.0.0.tpk"
+    "url": "https://github.com/matemolo/HyperTizen"
   },
   "license": "GPL-3.0-only"
 }
